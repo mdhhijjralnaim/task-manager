@@ -1,0 +1,363 @@
+{
+  "info": {
+    "name": "Task Manager API",
+    "_postman_id": "task-manager-api-collection",
+    "description": "Full-Stack Task Management Platform REST API\n\nBase URL: http://localhost:8000/api\n\nDefault credentials:\n- admin@taskmanager.test / password\n- sarah@taskmanager.test / password\n- michael@taskmanager.test / password",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.token) {",
+                  "    pm.collectionVariables.set('token', jsonData.token);",
+                  "    console.log('Token saved: ' + jsonData.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"admin@taskmanager.test\",\n    \"password\": \"password\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            },
+            "description": "Login with email/password. Returns a Bearer token.\n\nThe token is automatically saved to the collection variable `token` via the test script."
+          }
+        },
+        {
+          "name": "Get Profile (Me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "me"]
+            },
+            "description": "Get the currently authenticated user's profile."
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "logout"]
+            },
+            "description": "Revoke the current access token."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "List Tasks (with filters)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tasks?per_page=10&sort_by=created_at&sort_direction=desc",
+              "host": ["{{base_url}}"],
+              "path": ["tasks"],
+              "query": [
+                { "key": "per_page", "value": "10" },
+                { "key": "sort_by", "value": "created_at" },
+                { "key": "sort_direction", "value": "desc" },
+                { "key": "status", "value": "pending", "disabled": true },
+                { "key": "priority", "value": "high", "disabled": true },
+                { "key": "assigned_user_id", "value": "3", "disabled": true },
+                { "key": "search", "value": "bug", "disabled": true },
+                { "key": "overdue", "value": "true", "disabled": true },
+                { "key": "page", "value": "1", "disabled": true }
+              ]
+            },
+            "description": "List tasks with pagination, filtering, sorting.\n\nAvailable filters (enable as needed):\n- status: pending, in_progress, completed, cancelled\n- priority: low, medium, high, urgent\n- assigned_user_id: user ID\n- search: keyword search\n- overdue: true/false\n- sort_by: title, status, priority, due_date, created_at\n- sort_direction: asc, desc"
+          }
+        },
+        {
+          "name": "Get Task Detail",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tasks/1",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "1"]
+            },
+            "description": "Get a specific task with all relationships (assignee, creator, attachments, comments)."
+          }
+        },
+        {
+          "name": "Create Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"New Task from Postman\",\n    \"description\": \"This task was created via Postman for API testing.\",\n    \"priority\": \"high\",\n    \"status\": \"pending\",\n    \"assigned_user_id\": 3,\n    \"due_date\": \"2026-03-25\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks",
+              "host": ["{{base_url}}"],
+              "path": ["tasks"]
+            },
+            "description": "Create a new task.\n\nRequired: title\nOptional: description, priority, status, assigned_user_id, due_date"
+          }
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Updated Task Title\",\n    \"status\": \"in_progress\",\n    \"priority\": \"urgent\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks/1",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "1"]
+            },
+            "description": "Update a task. Supports partial updates (PATCH-like)."
+          }
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tasks/16",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "16"]
+            },
+            "description": "Delete a task. Requires admin or manager role."
+          }
+        },
+        {
+          "name": "Bulk Update Status",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"task_ids\": [1, 2, 3],\n    \"status\": \"completed\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks/bulk-update-status",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "bulk-update-status"]
+            },
+            "description": "Bulk update status for multiple tasks. Queued as a background job.\nRequires admin or manager role."
+          }
+        },
+        {
+          "name": "Export Tasks Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"format\": \"csv\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks/export",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "export"]
+            },
+            "description": "Export tasks as CSV report. Processed as a background job."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attachments",
+      "item": [
+        {
+          "name": "Upload File",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "",
+                  "description": "Select a file to upload (image, PDF, document, video)"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks/1/attachments",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "1", "attachments"]
+            },
+            "description": "Upload a file attachment to a task.\n\nSupported types: images (jpg, png, gif, webp), documents (pdf, doc, docx, xls, xlsx, csv, txt), videos (mp4, webm)\nMax size: 50MB"
+          }
+        },
+        {
+          "name": "Download Attachment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/attachments/1/download",
+              "host": ["{{base_url}}"],
+              "path": ["attachments", "1", "download"]
+            },
+            "description": "Download a file attachment by its ID."
+          }
+        },
+        {
+          "name": "Delete Attachment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/attachments/1",
+              "host": ["{{base_url}}"],
+              "path": ["attachments", "1"]
+            },
+            "description": "Delete a file attachment. Also removes physical files and thumbnails."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "List Comments",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/tasks/1/comments",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "1", "comments"]
+            },
+            "description": "List all comments for a specific task (paginated, chronological)."
+          }
+        },
+        {
+          "name": "Add Comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"comment\": \"This is a test comment from Postman!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks/1/comments",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "1", "comments"]
+            },
+            "description": "Add a comment to a task. Real-time broadcast via WebSocket."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            },
+            "description": "List all users (for task assignment dropdown)."
+          }
+        }
+      ]
+    }
+  ]
+}
