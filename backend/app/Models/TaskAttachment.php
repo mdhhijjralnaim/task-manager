@@ -66,7 +66,7 @@ class TaskAttachment extends Model
     public function getThumbnailUrl(): ?string
     {
         return $this->thumbnail_path
-            ? Storage::url($this->thumbnail_path)
+            ? Storage::disk('public')->url($this->thumbnail_path)
             : null;
     }
 

@@ -116,3 +116,25 @@ This document outlines the key architectural decisions made for the Task Managem
 - `task_comments.task_id + created_at` — Composite for chronological comment loading
 
 **Rationale:** These indexes optimize the most common query patterns identified from the API specification.
+
+## 11. Workspace & Role Management
+
+**Decision:** Implement a RBAC (Role-Based Access Control) system with Admin, Manager, and Member roles.
+
+**Rationale:**
+
+- **Admin** — Full access to all tasks, users, and workspace settings.
+- **Manager** — Can manage tasks and view users but cannot delete users or change system-wide settings.
+- **Member** — Can view and update assigned tasks and add comments.
+
+This is implemented via the `RoleMiddleware` in Laravel and role-based conditional rendering in Next.js.
+
+## 12. Secure File Processing & Virus Scan
+
+**Decision:** Implement a simulation of virus scanning for all uploaded attachments.
+
+**Rationale:**
+
+- Security bonus requirement to ensure uploaded files are safe.
+- Asynchronous processing via `ProcessFileAttachment` job ensures a fast user response while heavy security checks run in the background.
+- Automatic rejection of suspicious double extensions (e.g., `file.php.jpg`).

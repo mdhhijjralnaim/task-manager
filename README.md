@@ -2,6 +2,8 @@
 
 A full-stack task management system built with **Laravel 12** (REST API) and **Next.js 15** (React frontend), featuring real-time updates, file attachments, background job processing, and team collaboration.
 
+**GitHub Repository:** [https://github.com/mdhhijjralnaim/task-manager.git](https://github.com/mdhhijjralnaim/task-manager.git)
+
 ## 🛠 Tech Stack
 
 ### Backend
@@ -28,11 +30,13 @@ A full-stack task management system built with **Laravel 12** (REST API) and **N
 ### Core Features
 
 - ✅ User authentication (login/logout) with API tokens
+- ✅ Workspace & Role Management (Admin/Manager can invite/manage members)
 - ✅ Task CRUD operations with pagination
 - ✅ Advanced filtering (status, priority, assignee, search)
 - ✅ Sorting by multiple fields
 - ✅ File upload with drag-and-drop interface
 - ✅ Image thumbnail generation
+- ✅ Secure File Scan (Simulation for virus protection)
 - ✅ File download and deletion
 - ✅ Real-time task comments
 - ✅ Responsive design (mobile-friendly)

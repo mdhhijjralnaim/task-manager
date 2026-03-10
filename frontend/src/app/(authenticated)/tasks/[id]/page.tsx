@@ -297,8 +297,16 @@ export default function TaskDetailPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {task.attachments.map((att) => (
                   <div key={att.id} className="flex items-center gap-4 p-4 bg-muted/30 border border-border rounded-xl group hover:bg-muted/50 transition duration-300">
-                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 border border-primary/20">
-                      <FileText className="w-5 h-5 text-primary" />
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 border border-primary/20 overflow-hidden">
+                      {att.is_image && att.thumbnail_url ? (
+                        <img
+                          src={(att.thumbnail_url?.startsWith('/') ? `${(process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api').replace('/api', '')}${att.thumbnail_url}` : (att.thumbnail_url || '')) || ''}
+                          alt={att.file_name}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <FileText className="w-5 h-5 text-primary" />
+                      )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold text-foreground truncate">{att.file_name}</p>

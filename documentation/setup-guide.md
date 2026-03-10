@@ -125,3 +125,30 @@ numprocs=2
 redirect_stderr=true
 stdout_logfile=/var/log/task-manager-queue.log
 ```
+
+## 🔑 Demo Credentials
+
+| Role    | Name         | Email                  | Password |
+| ------- | ------------ | ---------------------- | -------- |
+| Admin   | Hijjral Naim | admin@taskmanager.test | password |
+| Manager | Budi Santoso | budi@taskmanager.test  | password |
+| Member  | Siti Aminah  | siti@taskmanager.test  | password |
+
+---
+
+_Note: All demo accounts use the password `password`. These accounts are automatically created when running `php artisan migrate --seed`._
+
+## 🧪 Testing
+
+```bash
+cd backend
+php artisan test
+```
+
+**Test Coverage:**
+
+- Authentication (login, logout, unauthorized access)
+- Task CRUD (create, read, update, delete)
+- Task filtering and sorting
+- File upload and download
+- Comment CRUD operations
