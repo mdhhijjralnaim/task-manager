@@ -119,11 +119,15 @@ php artisan reverb:start
 
 ## 🔑 Demo Credentials
 
-| Role    | Email                    | Password |
-| ------- | ------------------------ | -------- |
-| Admin   | admin@taskmanager.test   | password |
-| Manager | sarah@taskmanager.test   | password |
-| Member  | michael@taskmanager.test | password |
+| Role    | Name         | Email                  | Password |
+| ------- | ------------ | ---------------------- | -------- |
+| Admin   | Hijjral Naim | admin@taskmanager.test | password |
+| Manager | Budi Santoso | budi@taskmanager.test  | password |
+| Member  | Siti Aminah  | siti@taskmanager.test  | password |
+
+---
+
+_Note: All demo accounts use the password `password`._
 
 ## 📡 API Endpoints
 
